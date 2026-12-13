@@ -1,0 +1,42 @@
+# Render Blueprint — GitHub repo me ye file hone se ek click deploy hota hai.
+# Secrets (sync: false) Render dashboard me daalne hote hain, repo me nahi.
+services:
+  - type: web
+    name: samir-telegram-bot
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "8126537829"
+      - key: CHANNEL_USERNAME
+        value: "@myra_ai16"
+      - key: CHANNEL_LINK
+        value: "https://t.me/myra_ai16"
+      - key: OWNER_USERNAME
+        value: "Samir_Eraxx"
+      - key: AI_ENABLED
+        value: "1"
+      - key: AI_PROVIDER_ORDER
+        value: "groq,gemini,deepseek"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: AI_STT_MODEL
+        value: "whisper-large-v3-turbo"
+      - key: TEXT_REPLY_ENABLED
+        value: "1"
+      - key: STICKER_REPLY_ENABLED
+        value: "0"
+      - key: WELCOME_ENABLED
+        value: "1"
+      - key: GOODBYE_ENABLED
+        value: "1"
+      - key: LOG_LEVEL
+        value: "INFO"
